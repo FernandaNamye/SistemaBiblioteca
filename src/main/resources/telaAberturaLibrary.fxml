@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #F0F4F8;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gerenciamentoLibraries.controllers.telaAbertura.TelaAberturaController">
+    <children>
+        <BorderPane fx:id="rootPane" prefHeight="700.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <left>
+                <VBox alignment="TOP_CENTER" prefWidth="260.0" spacing="5.0" style="-fx-background-color: white; -fx-border-color: #DCE6ED; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+                    <children>
+                        <Label text="MENU" textFill="#90A4AE">
+                            <font><Font name="System Bold" size="12.0" /></font>
+                            <VBox.margin><Insets bottom="20.0" top="30.0" /></VBox.margin>
+                        </Label>
+
+                        <Button maxWidth="Infinity" onAction="#handleInicio" styleClass="menu-button" text="Início">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <Button maxWidth="Infinity" onAction="#adicionarObra" styleClass="menu-button" text="Nova Obra">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <Button maxWidth="Infinity" onAction="#mostrarAcervo" styleClass="menu-button" text="Consultar Acervo">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <Button maxWidth="Infinity" onAction="#handleEmprestimos" styleClass="menu-button" text="Empréstimos">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <Button fx:id="btnCadastrarLeitores" maxWidth="Infinity" onAction="#handleCadastrarLeitores" styleClass="menu-button" text="Cadastrar Leitores">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <Button fx:id="btnEmprestarObra" maxWidth="Infinity" onAction="#handleEmprestarObra" styleClass="menu-button" text="Emprestar Obra">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+
+                        <VBox VBox.vgrow="ALWAYS" />
+
+                        <Button maxWidth="Infinity" onAction="#sairSistema" styleClass="menu-button" style="-fx-text-fill: #E57373;" text="Sair do Sistema">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                        </Button>
+                    </children>
+                </VBox>
+            </left>
+
+            <center>
+                <VBox alignment="TOP_CENTER" spacing="25.0" BorderPane.alignment="CENTER">
+                    <padding><Insets bottom="30.0" left="30.0" right="40.0" top="30.0" /></padding>
+                    <children>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20.0">
+                            <children>
+                                <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@imagens/livro02.png" />
+                                    </image>
+                                </ImageView>
+                                <Label text="Library Management System" textFill="#2c3e50">
+                                    <font><Font name="System Bold" size="32.0" /></font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <GridPane hgap="25.0" vgap="25.0" VBox.vgrow="ALWAYS">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="55.0" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="45.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="ALWAYS" />
+                                <RowConstraints vgrow="ALWAYS" />
+                            </rowConstraints>
+                            <children>
+
+                                <StackPane style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 10;" GridPane.rowSpan="2">
+                                    <effect><DropShadow blurType="GAUSSIAN" color="#0000000d" radius="10" /></effect>
+                                    <children>
+                                        <ImageView fx:id="ursinhoView"
+                                                   fitHeight="500.0"
+                                                   fitWidth="500.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true"
+                                                   StackPane.alignment="CENTER">
+                                            <image>
+                                                <Image url="@imagens/ursinho.png" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </StackPane>
+
+                                <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;" GridPane.columnIndex="1">
+                                    <effect><DropShadow blurType="GAUSSIAN" color="#0000000d" radius="10" /></effect>
+                                    <children>
+                                        <Label text="Mural de Avisos" textFill="#37474F">
+                                            <font><Font name="System Bold" size="20.0" /></font>
+                                        </Label>
+                                        <TextArea fx:id="muralAvisos" style="-fx-background-color: transparent; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" wrapText="true" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <effect><DropShadow blurType="GAUSSIAN" color="#0000000d" radius="10" /></effect>
+                                    <children>
+                                        <Label text="O que queres fazer hoje?" textFill="#78909C">
+                                            <font><Font name="System Bold" size="14.0" /></font>
+                                        </Label>
+                                        <Button fx:id="btnConsultarAcervo" maxWidth="Infinity" onAction="#mostrarAcervo" prefHeight="45.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="Consulta Acervo">
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                        <Button fx:id="btnNovaObra" maxWidth="Infinity" onAction="#adicionarObra" prefHeight="45.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;" text="Adicionar Obra">
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>

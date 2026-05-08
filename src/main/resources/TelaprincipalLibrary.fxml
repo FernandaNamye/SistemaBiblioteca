@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<VBox alignment="TOP_LEFT" spacing="20.0" style="-fx-background-color: #F0F4F8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gerenciamentoLibraries.controllers.acervo.TelaprincipalLibraryController">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="20.0" />
+    </padding>
+    <children>
+
+        <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <children>
+                <ImageView fitHeight="60.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/imagens/livro02.png" />
+                    </image>
+                </ImageView>
+                <Label text="Adicionar Nova Obra" textFill="#2c3e50">
+                    <font>
+                        <Font name="System Bold" size="28.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+
+
+        <VBox spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 30;" VBox.vgrow="ALWAYS">
+            <effect>
+                <DropShadow blurType="GAUSSIAN" color="#0000000d" radius="10" />
+            </effect>
+            <children>
+                <GridPane hgap="25.0" vgap="15.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Nome da Obra" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtNomeObra" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="1">
+                            <children>
+                                <Label text="Idioma" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtIdioma" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.rowIndex="1">
+                            <children>
+                                <Label text="Nome do Autor" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtNomeAutor" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <children>
+                                <Label text="Gênero" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtGenero" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.rowIndex="2">
+                            <children>
+                                <Label text="Editora" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtEditora" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.rowIndex="3">
+                            <children>
+                                <Label text="Registro (ISBN)" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtIsbn" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.rowIndex="4">
+                            <children>
+                                <Label text="Data Criação" textFill="#546E7A">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtDataCriacao" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+
+                <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label text="Sinopse da Obra" textFill="#546E7A">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+                        <TextArea fx:id="txtSinopse" prefHeight="150.0" style="-fx-control-inner-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: #E2E8F0; -fx-border-radius: 5;" wrapText="true" VBox.vgrow="ALWAYS" />
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" >
+                    <children>
+                        <Button fx:id="btnSalvar" onAction="#salvarObra" prefHeight="45.0" prefWidth="200.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 16;" text="Salvar Obra">
+                            <cursor>
+                                <Cursor fx:constant="HAND" />
+                            </cursor>
+                            <effect>
+                                <DropShadow blurType="GAUSSIAN" color="#00000033" radius="5" />
+                            </effect>
+                        </Button>
+                    </children>
+
+
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

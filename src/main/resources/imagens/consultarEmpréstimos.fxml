@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #E1EBF5;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <center>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="900.0" style="-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 30;" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="TOP_CENTER" prefHeight="83.0" prefWidth="727.0" spacing="10.0" style="-fx-background-radius: 20; -fx-padding: 30;">
+                     <children>
+                        <TextField fx:id="txtBuscar" onAction="#handleBusca" style="-fx-border-radius: 10;">
+                           <effect>
+                              <DropShadow />
+                           </effect>
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </TextField>
+                        <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#handleBuscar" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Buscar">
+                           <effect>
+                              <DropShadow />
+                           </effect>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <TableView prefHeight="292.0" prefWidth="540.0" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colNomeLeitor" prefWidth="57.600035071372986" text="Leitor" />
+                      <TableColumn fx:id="colNomeLivro" prefWidth="94.39997100830078" text="Nome da Obra" />
+                        <TableColumn fx:id="colDataEmprestimo" prefWidth="123.20001220703125" text="Data de Empréstimo" />
+                        <TableColumn fx:id="colDataDevolucao" minWidth="0.0" prefWidth="96.79998779296875" text="Data de Entrega" />
+                        <TableColumn fx:id="colDataPrazo" prefWidth="87.2000732421875" text="Data Prazo" />
+                        <TableColumn fx:id="colStatus" prefWidth="46.39990234375" text="Status" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets bottom="60.0" />
+                     </VBox.margin>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <Button fx:id="btnCancelar" defaultButton="true" mnemonicParsing="false" onAction="#handleCancelarEmprestimo" style="-fx-background-color: #EF5350; -fx-text-fill: white; -fx-background-radius: 8;" text="Cancelar Empréstimo">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <effect>
+                              <DropShadow />
+                           </effect>
+                        </Button>
+                        <Button fx:id="btnRenovar" defaultButton="true" mnemonicParsing="false" onAction="#handleRenovarPrazo" style="-fx-text-fill: white; -fx-background-color: #4CAF50; -fx-background-radius: 8;" text="Renovar Prazo">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <effect>
+                              <DropShadow />
+                           </effect>
+                        </Button>
+                        <Button fx:id="btnConcluir" defaultButton="true" mnemonicParsing="false" onAction="#handleConcluirDevolucao" style="-fx-background-color: #607D8B; -fx-text-fill: white; -fx-background-radius: 8;" text="Concluir Devolução">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <effect>
+                              <DropShadow />
+                           </effect>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+               <BorderPane.margin>
+                  <Insets bottom="60.0" left="100.0" right="130.0" top="40.0" />
+               </BorderPane.margin>
+               <effect>
+                  <DropShadow />
+               </effect>
+            </VBox>
+         </center>
+         <effect>
+            <DropShadow />
+         </effect>
+         <left>
+            <VBox alignment="TOP_CENTER" prefHeight="500.0" prefWidth="200.0" spacing="60.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
+               <children>
+                  <Button fx:id="btnInicio" defaultButton="true" mnemonicParsing="false" onAction="#handleInicio" style="-fx-background-color: transparent;" text="Início">
+                     <font>
+                        <Font name="Broadway" size="18.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnConsultarAcervo" defaultButton="true" mnemonicParsing="false" onAction="#onIrParaAcervo" style="-fx-background-color: transparent;" text="Consultar Acervo">
+                     <font>
+                        <Font name="Broadway" size="18.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnEmprestimos" defaultButton="true" mnemonicParsing="false" onAction="#handleEmprestimos" style="-fx-background-color: transparent;" text="Empréstimos">
+                     <font>
+                        <Font name="Broadway" size="18.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnConsultarEmprestimos" defaultButton="true" mnemonicParsing="false" onAction="#handleConsultarEmprestimos" style="-fx-background-color: transparent;" text="Ver Empréstimos">
+                     <font>
+                        <Font name="Broadway" size="18.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnCadastroLeitor" defaultButton="true" mnemonicParsing="false" onAction="#handleCadastroLeitor" style="-fx-background-color: transparent;" text="Cadastro Leitores">
+                     <font>
+                        <Font name="Broadway" size="18.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+               <effect>
+                  <DropShadow />
+               </effect>
+            </VBox>
+         </left>
+         <top>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label prefHeight="60.0" prefWidth="420.0" text="Consultar Empréstimos">
+                     <font>
+                        <Font name="Bernard MT Condensed" size="48.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </top>
+      </BorderPane>
+   </children>
+</AnchorPane>

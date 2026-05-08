@@ -1,0 +1,22 @@
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #37474F;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 15 30 15 30;
+    -fx-font-size: 14.0;
+    -fx-font-weight: bold;
+}
+
+
+.menu-button:hover {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #2196F3;
+}
+
+
+.menu-button-active {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #2196F3;
+}
+

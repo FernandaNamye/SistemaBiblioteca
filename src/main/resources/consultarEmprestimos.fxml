@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:controller="gerenciamentoLibraries.controllers.emprestimos.EmprestimoController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #F0F4F8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <BorderPane prefHeight="700.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+
+            <center>
+                <VBox alignment="TOP_CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+                    <padding><Insets bottom="40.0" left="60.0" right="60.0" top="40.0" /></padding>
+                    <children>
+
+                        <Label text="Consultar Empréstimos" textFill="#2c3e50">
+                            <font><Font name="System Bold" size="32.0" /></font>
+                        </Label>
+
+
+                        <VBox spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 30;" VBox.vgrow="ALWAYS">
+                            <effect><DropShadow blurType="GAUSSIAN" color="#0000000d" radius="15" /></effect>
+                            <children>
+
+
+                                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                    <children>
+                                        <TextField fx:id="txtBusca" prefHeight="45.0" prefWidth="600.0" promptText="Buscar por leitor, obra ou ID..." style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" />
+                                        <Button onAction="#handleBuscar" prefHeight="45.0" prefWidth="120.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;" text="Buscar">
+                                            <font><Font size="14.0" /></font>
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                    </children>
+                                </HBox>
+
+
+                                <TableView fx:id="tabelaEmprestimos" style="-fx-background-radius: 5;" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colUsuario" prefWidth="250.0" text="Leitor" />
+                                        <TableColumn fx:id="colLivro" prefWidth="200.0" text="Obra (ID)" />
+                                        <TableColumn fx:id="colData" prefWidth="180.0" text="Data Empréstimo" />
+                                        <TableColumn fx:id="colStatus" prefWidth="150.0" text="Status" />
+                                    </columns>
+                                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                                </TableView>
+
+
+                                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                                    <children>
+                                        <Button onAction="#handleCancelarEmprestimo" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #FFEBEE; -fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-background-radius: 5;" text="Excluir Registro">
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                        <Button  fx:id="btnClicado" onAction="#handleRenovarPrazo" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #E8F5E9; -fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-background-radius: 5;" text="Renovar Prazo">
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                        <Button onAction="#handleConcluirDevolucao" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: #455A64; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Concluir Devolução">
+                                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>
